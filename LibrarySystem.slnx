@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BookLibrary/BookLibrary.csproj" />
+  <Project Path="BookLibraryData.csproj" />
+  <Project Path="BookLogic/BookLogic.csproj" />
+</Solution>
