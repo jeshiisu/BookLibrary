@@ -3,6 +3,6 @@
     <File Path="library.cs" />
     <File Path="users.json" />
   </Folder>
-  <Project Path="../WinFormsApps2/WinFormsApps2.csproj" Id="ff8f4f8f-a730-4807-835d-2839cb130766" />
+  <Project Path="../../PersonalBookLibrary/BookLibrary/WinFormsApps2/WinFormsApps2.csproj" />
   <Project Path="BookLibrary.csproj" />
 </Solution>
