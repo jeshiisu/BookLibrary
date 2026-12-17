@@ -7,4 +7,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="WinFormsApps2\**" />
+    <EmbeddedResource Remove="WinFormsApps2\**" />
+    <None Remove="WinFormsApps2\**" />
+  </ItemGroup>
+
 </Project>
