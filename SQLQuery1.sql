@@ -28,4 +28,6 @@ CREATE TABLE Books (
     CreatedAt      DATETIME2      NOT NULL DEFAULT SYSDATETIME(),
     CONSTRAINT FK_Books_Genres FOREIGN KEY (GenreId) REFERENCES Genres(GenreId),
     CONSTRAINT CK_Books_Page CHECK (CurrentPdfPage >= 1)
+
+
 );
