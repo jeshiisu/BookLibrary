@@ -1,10 +1,9 @@
 <Solution>
   <Folder Name="/Solution Items/">
-    <File Path="library.cs" />
     <File Path="users.json" />
+    <Project Path="BookLibraryData/BookLibraryData.csproj" />
+    <Project Path="BookLibraryLogic/BookServiceLogic.csproj" />
+    <Project Path="Book_Logic/Book_Logic.csproj" />
+    <Project Path="WinFormsApps2/WinFormsApps2.csproj" />
   </Folder>
-  <Project Path="../../PersonalBookLibrary/BookLibrary/WinFormsApps2/WinFormsApps2.csproj" />
-  <Project Path="../BookLibraryData/BookLibraryData.csproj" Id="820f90bd-9fb1-4223-9d23-26dccd3f9fc4" />
-  <Project Path="../BookLibraryLogic/BookServiceLogic.csproj" Id="f463e95d-5327-4ea8-ae99-19931bd8c166" />
-  <Project Path="../Book_Logic/Book_Logic.csproj" Id="38024e80-7759-41d9-98a9-dcf4d02adcfc" />
 </Solution>

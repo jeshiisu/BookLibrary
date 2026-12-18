@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BookLibraryData\BookLibraryData.csproj" />
+    <ProjectReference Include="..\BookLibraryLogic\BookServiceLogic.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="AuthenticationLogic.cs">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
