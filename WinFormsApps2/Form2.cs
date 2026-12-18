@@ -5,12 +5,14 @@ using System.IO;
 using System.Text.Json;
 using System.Windows.Forms;
 using BookLibraryData;
+using Book_Logic;
 using WinFormsApps2;
 
 namespace WinFormsApps2
 {
     public partial class Form2 : Form
     {
+        private readonly BookRepository _repo = new BookRepository();
         private int selectedBookIndex = -1;
         private Panel selectedBookCard = null;
         private List<Book> books = new List<Book>();
@@ -75,28 +77,23 @@ namespace WinFormsApps2
             DisplayBookCards();
         }
 
-        private void SaveBooks()
-        {
-            string json = JsonSerializer.Serialize(
-                books,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                });
-
-            File.WriteAllText(jsonFile, json);
-        }
-
         private void LoadBooks()
         {
-            if (File.Exists(jsonFile))
-            {
-                string json = File.ReadAllText(jsonFile);
-
-                books = JsonSerializer.Deserialize<List<Book>>(json)
-                        ?? new List<Book>();
-            }
+            books = _repo.GetAll();
         }
+
+        private void SaveBooks()
+        {
+            foreach (var b in books)
+            {
+                if (b.Id > 0)
+                    _repo.Update(b);
+                else
+                    _repo.Insert(b);
+            }
+            LoadBooks();
+        }
+
 
         private void FitLayout()
         {
@@ -579,17 +576,17 @@ namespace WinFormsApps2
 
             Book book = books[selectedBookIndex];
 
-            DialogResult result = MessageBox.Show(
+            var confirm = MessageBox.Show(
                 $"Are you sure you want to delete \"{book.Title}\"?",
-                "Delete Book",
+                "Confirm Delete",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
 
-            if (result == DialogResult.Yes)
+            if (confirm == DialogResult.Yes)
             {
-                books.RemoveAt(selectedBookIndex);
-                SaveBooks();
-                DisplayBookCards();
+                _repo.Delete(book.Id); 
+                LoadBooks();           
+                DisplayBookCards();    
             }
         }
 

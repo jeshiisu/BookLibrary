@@ -1,1 +1,1 @@
-﻿SELECT * FROM dbo.Genres;
+﻿SELECT * FROM dbo.Books;
